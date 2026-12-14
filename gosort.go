@@ -1,5 +1,5 @@
 // MohammedSiyas ChittakathuKannankalil 251ADB014
-// Resources used: Tour of Go, DE0917 Lectures, AI (ChatGPT) - link added upon completion
+// Resources used: Tour of Go, DE0917 Lectures, AI (ChatGPT) -https://chatgpt.com/share/6b1ff7cf-643c-83eb-bf31-7a902b664787
 
 package main
 
