@@ -3,7 +3,8 @@
 
 package main
 
-import "math"
+import ("math"
+        "sync") 
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -104,18 +105,30 @@ func MergeAll(chunks [][]int) []int {
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
+// AI (ChatGPT): prompt "how to wait for multiple goroutines with sync.WaitGroup"
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	var wg sync.WaitGroup
+	for _, chunk := range chunks {
+		wg.Add(1)
+		go func(c []int) {
+			defer wg.Done()
+			sortFn(c)
+		}(chunk)
+	}
+	wg.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	cp := make([]int, len(nums))
+	copy(cp, nums)
+	k := ChunkCount(len(cp))
+	chunks := SplitChunks(cp, k)
+	SortChunks(chunks, SortChunk)
+	return MergeAll(chunks)
 }
-
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
